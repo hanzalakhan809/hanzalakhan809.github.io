@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammad Hanzala Khan · AI-native Product &amp; Software Engineer</title>
+<meta name="description" content="Product and software engineer building Shopify apps and AI features. Led Invoice Falcon's V3 launch for 6,000+ merchants. Ruby on Rails, React, AI agents.">
+<meta property="og:title" content="Mohammad Hanzala Khan · AI-native Product & Software Engineer">
+<meta property="og:description" content="I build products people use every day, with AI agents in the loop. Shopify apps, Ruby on Rails, React, LLM features.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --bg-2: #efede6;
+    --card: #ffffff;
+    --ink: #14161c;
+    --ink-2: #3d4250;
+    --muted: #6b7080;
+    --line: #e2dfd6;
+    --accent: #2f5bea;
+    --accent-2: #0f9d7a;
+    --accent-soft: #e7edfd;
+    --teal-soft: #e2f4ee;
+    --warn-soft: #fdf1df;
+    --shadow: 0 1px 2px rgba(20,22,28,.04), 0 8px 24px rgba(20,22,28,.06);
+    --radius: 18px;
+    --maxw: 1120px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0c0e14; --bg-2: #12151e; --card: #151925; --ink: #eef0f6; --ink-2: #c3c8d6; --muted: #8b92a5;
+      --line: #252a38; --accent: #7c9cff; --accent-2: #4fd1b0; --accent-soft: #1b2440; --teal-soft: #13302a; --warn-soft: #2f2616;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c0e14; --bg-2: #12151e; --card: #151925; --ink: #eef0f6; --ink-2: #c3c8d6; --muted: #8b92a5;
+    --line: #252a38; --accent: #7c9cff; --accent-2: #4fd1b0; --accent-soft: #1b2440; --teal-soft: #13302a; --warn-soft: #2f2616;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  img, svg { display: block; max-width: 100%; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+  .hero h1 .serif { margin-right: -.14em; }
+  .eyebrow { font-family: "JetBrains Mono", monospace; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+
+  /* Nav */
+  .nav { position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .nav.scrolled { border-bottom-color: var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; letter-spacing: -.01em; }
+  .logo .mark { width: 32px; height: 32px; border-radius: 9px; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-family: "Instrument Serif", serif; font-size: 19px; }
+  .nav ul { display: flex; gap: 28px; list-style: none; align-items: center; }
+  .nav ul a { text-decoration: none; color: var(--ink-2); font-size: 14.5px; }
+  .nav ul a:hover { color: var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; font-size: 14.5px; font-weight: 500; text-decoration: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); transition: transform .15s, box-shadow .15s, background .15s; cursor: pointer; }
+  .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .icon-btn { width: 38px; height: 38px; padding: 0; justify-content: center; }
+  .menu-btn { display: none; }
+
+  /* Hero */
+  .hero { padding: 84px 0 56px; position: relative; }
+  .hero::before { content: ""; position: absolute; inset: -120px 0 auto 0; height: 560px; z-index: -1;
+    background: radial-gradient(600px 300px at 82% 30%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
+                radial-gradient(500px 280px at 12% 80%, color-mix(in srgb, var(--accent-2) 12%, transparent), transparent 70%); }
+  .status { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: 13.5px; color: var(--ink-2); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #22b573; box-shadow: 0 0 0 4px color-mix(in srgb, #22b573 22%, transparent); animation: pulse 2.4s infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, #22b573 0%, transparent); } }
+  .hero h1 { font-size: clamp(40px, 6.4vw, 76px); line-height: 1.02; letter-spacing: -.035em; font-weight: 600; margin: 26px 0 22px; max-width: 15ch; }
+  .hero h1 .serif { font-style: italic; letter-spacing: -.01em; color: var(--accent); }
+  .hero p.lead { font-size: clamp(17px, 2vw, 20px); color: var(--ink-2); max-width: 60ch; }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-top: 56px; }
+  .stat { background: var(--card); padding: 22px 22px 20px; }
+  .stat b { display: block; font-size: clamp(28px, 3.4vw, 38px); letter-spacing: -.03em; font-weight: 600; line-height: 1.1; }
+  .stat span { color: var(--muted); font-size: 14px; }
+
+  /* Sections */
+  section { padding: 72px 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 34px; flex-wrap: wrap; }
+  .sec-head h2 { font-size: clamp(30px, 4vw, 46px); letter-spacing: -.03em; line-height: 1.08; font-weight: 600; margin-top: 10px; }
+  .sec-head h2 .serif { font-style: italic; color: var(--accent); }
+  .sec-head p { color: var(--muted); max-width: 46ch; }
+
+  /* Case studies */
+  .cases { display: grid; gap: 22px; }
+  .case { display: grid; grid-template-columns: 1.05fr 1fr; gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); }
+  .case:nth-child(even) .case-visual { order: -1; }
+  .case-body { padding: 34px 34px 30px; display: flex; flex-direction: column; }
+  .case-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tag { font-family: "JetBrains Mono", monospace; font-size: 11.5px; padding: 3px 9px; border-radius: 999px; background: var(--bg-2); color: var(--ink-2); border: 1px solid var(--line); }
+  .tag.ai { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .case h3 { font-size: 26px; letter-spacing: -.02em; line-height: 1.2; font-weight: 600; margin-bottom: 10px; }
+  .case .sum { color: var(--ink-2); margin-bottom: 16px; }
+  .case ul { list-style: none; display: grid; gap: 9px; margin-bottom: 20px; }
+  .case li { position: relative; padding-left: 22px; color: var(--ink-2); font-size: 15px; }
+  .case li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); transform: rotate(45deg); }
+  .result { margin-top: auto; display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 14px; background: var(--teal-soft); color: var(--ink); font-size: 14.5px; }
+  .result b { font-size: 22px; letter-spacing: -.02em; color: var(--accent-2); white-space: nowrap; }
+  .case-link { display: inline-flex; gap: 6px; align-items: center; margin-top: 14px; font-size: 14px; color: var(--accent); text-decoration: none; font-weight: 500; }
+  .case-link:hover { text-decoration: underline; }
+  .case-visual { background: var(--bg-2); border-left: 1px solid var(--line); padding: 30px; display: flex; align-items: center; justify-content: center; min-height: 340px; }
+  .case:nth-child(even) .case-visual { border-left: 0; border-right: 1px solid var(--line); }
+  .case-visual svg { width: 100%; height: auto; max-width: 460px; }
+  svg text { font-family: Inter, sans-serif; }
+  .v-ink { fill: var(--ink); } .v-ink2 { fill: var(--ink-2); } .v-muted { fill: var(--muted); }
+  .v-card { fill: var(--card); stroke: var(--line); }
+  .v-accent { fill: var(--accent); } .v-teal { fill: var(--accent-2); }
+  .v-soft { fill: var(--accent-soft); } .v-line { stroke: var(--line); }
+  .v-stroke-accent { stroke: var(--accent); } .v-stroke-muted { stroke: var(--muted); }
+
+  /* More work */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+  .mini { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+  .mini .ico { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: 14px; }
+  .mini h4 { font-size: 18px; letter-spacing: -.01em; margin-bottom: 6px; }
+  .mini p { color: var(--ink-2); font-size: 14.5px; }
+  .mini a { margin-top: auto; padding-top: 12px; font-size: 14px; color: var(--accent); text-decoration: none; font-weight: 500; }
+  .mini a:hover { text-decoration: underline; }
+  .mini a + a { margin-top: 0; }
+
+  /* AI way of working */
+  .ai-band { background: var(--ink); color: var(--bg); border-radius: 28px; padding: 54px 48px; position: relative; overflow: hidden; }
+  :root[data-theme="dark"] .ai-band { background: #161b2a; color: var(--ink); border: 1px solid var(--line); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ai-band { background: #161b2a; color: var(--ink); border: 1px solid var(--line); } }
+  .ai-band::after { content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(closest-side, rgba(124,156,255,.35), transparent); }
+  .ai-band .eyebrow { color: #9fb4ff; }
+  .ai-band h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -.03em; line-height: 1.1; font-weight: 600; margin: 12px 0 14px; max-width: 20ch; }
+  .ai-band h2 .serif { font-style: italic; color: #9fb4ff; }
+  .ai-band > p { opacity: .8; max-width: 62ch; }
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 36px; position: relative; z-index: 1; }
+  .step { border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 16px; background: rgba(255,255,255,.04); }
+  .step .who { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+  .step h5 { font-size: 15.5px; margin: 6px 0 4px; font-weight: 600; }
+  .step p { font-size: 13.5px; opacity: .72; }
+  .step.me { border-color: rgba(79,209,176,.6); background: rgba(79,209,176,.08); }
+  .step.me .who { color: #4fd1b0; opacity: 1; }
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 36px; position: relative; z-index: 1; }
+  .principles div { border-top: 1px solid rgba(255,255,255,.16); padding-top: 14px; }
+  .principles b { display: block; margin-bottom: 4px; }
+  .principles span { opacity: .72; font-size: 14.5px; }
+
+  /* Experience */
+  .timeline { border-left: 1px solid var(--line); margin-left: 8px; }
+  .job { position: relative; padding: 0 0 34px 34px; }
+  .job::before { content: ""; position: absolute; left: -7px; top: 6px; width: 13px; height: 13px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .job:first-child::before { background: var(--accent); }
+  .job-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+  .job h3 { font-size: 20px; letter-spacing: -.01em; font-weight: 600; }
+  .job h3 span { color: var(--muted); font-weight: 400; }
+  .job .when { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); }
+  .job p { color: var(--ink-2); margin-top: 6px; max-width: 75ch; font-size: 15px; }
+  .job .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .skill { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .skill h4 { font-size: 14px; font-family: "JetBrains Mono", monospace; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: 12px; }
+  .skill .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip { font-size: 13.5px; padding: 5px 11px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); color: var(--ink-2); }
+  .chip.strong { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 500; }
+
+  /* Contact */
+  .contact { text-align: center; padding: 96px 0 40px; }
+  .contact h2 { font-size: clamp(36px, 6vw, 68px); letter-spacing: -.035em; line-height: 1.04; font-weight: 600; max-width: 16ch; margin: 14px auto 18px; }
+  .contact h2 .serif { font-style: italic; color: var(--accent); }
+  .contact p { color: var(--ink-2); max-width: 54ch; margin: 0 auto; }
+  .contact .ctas { justify-content: center; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 13.5px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { color: var(--muted); }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .dot { animation: none; } html { scroll-behavior: auto; } }
+
+  /* ===== Motion layer ===== */
+  .progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--accent), var(--accent-2)); z-index: 100; }
+
+  .blobs { position: absolute; inset: -140px 0 auto 0; height: 720px; z-index: -1; overflow: hidden; pointer-events: none; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; will-change: transform; }
+  .blob.b1 { width: 460px; height: 460px; background: color-mix(in srgb, var(--accent) 55%, transparent); right: 4%; top: 60px; animation: drift1 18s ease-in-out infinite; }
+  .blob.b2 { width: 380px; height: 380px; background: color-mix(in srgb, var(--accent-2) 45%, transparent); left: -60px; top: 300px; animation: drift2 22s ease-in-out infinite; }
+  .blob.b3 { width: 300px; height: 300px; background: color-mix(in srgb, #c77dff 40%, transparent); left: 40%; top: 0; animation: drift3 26s ease-in-out infinite; }
+  @keyframes drift1 { 50% { transform: translate(-90px, 70px) scale(1.12); } }
+  @keyframes drift2 { 50% { transform: translate(120px, -60px) scale(.9); } }
+  @keyframes drift3 { 50% { transform: translate(60px, 110px) scale(1.15); } }
+  .hero::before { display: none; }
+  .grid-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px; opacity: .35;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%); }
+
+  .hero h1 .w { display: inline-block; opacity: 0; transform: translateY(.55em) rotate(2deg); filter: blur(6px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1), filter .7s; }
+  .hero h1.go .w { opacity: 1; transform: none; filter: none; }
+  .hero h1 .serif { background: linear-gradient(90deg, var(--accent), var(--accent-2), #c77dff, var(--accent)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 6s linear infinite; padding-right: .06em; }
+  @keyframes shimmer { to { background-position: 300% 0; } }
+
+  .reveal { transition-delay: var(--d, 0s); }
+  .stat b { font-variant-numeric: tabular-nums; }
+
+  .case, .mini, .skill { position: relative; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s; }
+  .case::after, .mini::after, .skill::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 12%, transparent), transparent 60%); }
+  .case:hover::after, .mini:hover::after, .skill:hover::after { opacity: 1; }
+  .mini:hover, .skill:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+  .case:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+  .mini .ico { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+  .mini:hover .ico { transform: rotate(-8deg) scale(1.1); }
+  .chip { transition: transform .2s, background .2s, color .2s; }
+  .chip:hover { transform: translateY(-2px); background: var(--accent-soft); color: var(--accent); }
+
+  /* SVG animations, triggered when .case gets .in */
+  .grow { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); transition: transform 1.1s cubic-bezier(.2,.7,.2,1); transition-delay: var(--gd, 0s); }
+  .in .grow { transform: scaleX(1); }
+  .draw { stroke-dasharray: var(--len, 400); stroke-dashoffset: var(--len, 400); transition: stroke-dashoffset 1.2s ease; transition-delay: var(--gd, 0s); }
+  .in .draw { stroke-dashoffset: 0; }
+  .pop { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.85); transition: opacity .5s, transform .5s cubic-bezier(.2,.9,.3,1.3); transition-delay: var(--gd, 0s); }
+  .in .pop { opacity: 1; transform: none; }
+  .flowdash { stroke-dasharray: 5 6; animation: dash 1.2s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset: -22; } }
+  .caret { animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .xmlline { opacity: 0; transition: opacity .4s; transition-delay: var(--gd, 0s); }
+  .in .xmlline { opacity: 1; }
+  .float { animation: floaty 5s ease-in-out infinite; transform-box: fill-box; }
+  @keyframes floaty { 50% { transform: translateY(-6px); } }
+
+  /* AI flow pulse */
+  .flow { counter-reset: s; }
+  .step { position: relative; transition: border-color .4s, background .4s, transform .4s; }
+  .step.active { border-color: rgba(159,180,255,.8); background: rgba(124,156,255,.14); transform: translateY(-4px); }
+  .step.me.active { border-color: rgba(79,209,176,1); background: rgba(79,209,176,.18); }
+  .step::after { content: ""; position: absolute; right: -9px; top: 50%; width: 6px; height: 6px; border-top: 1.5px solid rgba(255,255,255,.4); border-right: 1.5px solid rgba(255,255,255,.4); transform: translateY(-50%) rotate(45deg); }
+  .step:last-child::after { display: none; }
+  .flow-track { position: relative; height: 2px; margin-top: 18px; background: rgba(255,255,255,.12); border-radius: 2px; overflow: hidden; z-index: 1; }
+  .flow-track i { position: absolute; top: 0; left: 0; height: 100%; width: 20%; background: linear-gradient(90deg, transparent, #9fb4ff, #4fd1b0); border-radius: 2px; animation: travel 6.5s linear infinite; }
+  @keyframes travel { from { transform: translateX(-100%); } to { transform: translateX(500%); } }
+
+  /* Marquee */
+  .marquee { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .marquee .track { display: flex; gap: 46px; width: max-content; animation: scroll 38s linear infinite; }
+  .marquee:hover .track { animation-play-state: paused; }
+  .marquee span { font-size: 20px; font-weight: 500; color: var(--muted); white-space: nowrap; letter-spacing: -.01em; display: inline-flex; align-items: center; gap: 46px; }
+  .marquee span::after { content: "✦"; color: var(--accent); font-size: 14px; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* Timeline line draws in */
+  .timeline { border-left: 0; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: 100%; background: var(--line); }
+  .timeline::after { content: ""; position: absolute; left: 0; top: 0; width: 2px; margin-left: -.5px; height: var(--tl, 0%); background: linear-gradient(var(--accent), var(--accent-2)); transition: height .2s linear; }
+  .job::before { z-index: 1; transition: transform .4s, background .4s; }
+  .job.in::before { transform: scale(1.15); }
+
+  .btn.primary { position: relative; overflow: hidden; }
+  .btn.primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%); transform: translateX(-120%); }
+  .btn.primary:hover::after { transform: translateX(120%); transition: transform .8s ease; }
+  .magnetic { transition: transform .25s cubic-bezier(.2,.7,.2,1); }
+
+  .contact h2 .serif { background: linear-gradient(90deg, var(--accent), var(--accent-2), #c77dff, var(--accent)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 6s linear infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blob, .flowdash, .caret, .float, .flow-track i, .marquee .track, .hero h1 .serif, .contact h2 .serif { animation: none !important; }
+    .hero h1 .w { opacity: 1; transform: none; filter: none; transition: none; }
+    .grow { transform: none; transition: none; } .draw { stroke-dashoffset: 0; transition: none; } .pop, .xmlline { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* Responsive */
+  @media (max-width: 920px) {
+    .case { grid-template-columns: 1fr; }
+    .case:nth-child(even) .case-visual { order: 0; }
+    .case-visual, .case:nth-child(even) .case-visual { border: 0; border-top: 1px solid var(--line); min-height: 0; }
+    .flow { grid-template-columns: 1fr 1fr; }
+    .principles, .grid-3, .skills { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 680px) {
+    .wrap { padding: 0 16px; }
+    .nav ul { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 16px 16px; align-items: stretch; }
+    .nav ul.open { display: flex; }
+    .nav ul li a { display: block; padding: 12px 4px; }
+    .nav ul li .btn { justify-content: center; margin-top: 8px; }
+    .menu-btn { display: inline-flex; }
+    .hero { padding-top: 48px; }
+    .case-body { padding: 24px 20px; }
+    .case-visual { padding: 20px; }
+    .flow, .principles, .grid-3, .skills { grid-template-columns: 1fr; }
+    .ai-band { padding: 36px 22px; border-radius: 22px; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Mohammad Hanzala Khan, home"><span class="mark">H</span><span>Hanzala Khan</span></a>
+    <div style="display:flex;gap:8px;align-items:center">
+      <ul id="menu">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#ai">How I work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a class="btn primary" href="Mohammad-Hanzala-Khan-Resume.pdf" target="_blank" rel="noopener">Resume ↗</a></li>
+      </ul>
+      <button class="btn icon-btn" id="theme" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="btn icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid-bg"></div></div>
+  <div class="wrap">
+    <div class="status reveal"><span class="dot"></span>Open to work · Remote or anywhere in India · Available now</div>
+    <h1 id="headline">I build products people use <span class="serif">every day</span>, with AI agents in the loop.</h1>
+    <p class="lead reveal">I'm Mohammad Hanzala Khan, a product and software engineer. For two years I was the engineering owner of <a href="https://apps.shopify.com/invoice-falcon" target="_blank" rel="noopener">Invoice Falcon</a>, a Shopify invoicing app used by 6,000+ merchants: I led its V3 launch, moved 4,000+ merchants onto it, and shipped AI features merchants rely on. I work in Ruby on Rails, React and TypeScript, and I build with AI agents every day.</p>
+    <div class="ctas reveal">
+      <a class="btn primary" href="#work">See my work ↓</a>
+      <a class="btn" href="mailto:hanzalakhan409@gmail.com">hanzalakhan409@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/mohammad-hanzala-khan" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b data-count="6000" data-suffix="+">6,000+</b><span>active merchants on the app I owned</span></div>
+      <div class="stat"><b data-count="4000" data-suffix="+">4,000+</b><span>merchants migrated to V3 in two phases</span></div>
+      <div class="stat"><b data-count="10" data-prefix="~" data-suffix="x">~10x</b><span>faster bulk invoicing (125 → 13 min)</span></div>
+      <div class="stat"><b data-count="80" data-prefix="~" data-suffix="%">~80%</b><span>of routine eng &amp; support work run by AI agents</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Ruby on Rails</span><span>React</span><span>TypeScript</span><span>Shopify Admin API</span><span>PostgreSQL</span><span>Sidekiq</span><span>LLM tool calling</span><span>Claude Code</span><span>AI agents</span><span>MCP</span><span>AWS Lambda</span><span>Puppeteer</span><span>EN 16931</span><span>PostHog</span>
+    <span>Ruby on Rails</span><span>React</span><span>TypeScript</span><span>Shopify Admin API</span><span>PostgreSQL</span><span>Sidekiq</span><span>LLM tool calling</span><span>Claude Code</span><span>AI agents</span><span>MCP</span><span>AWS Lambda</span><span>Puppeteer</span><span>EN 16931</span><span>PostHog</span>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow">Selected work</div><h2>Shipped to real users, <span class="serif">measured</span> after.</h2></div>
+      <p>A few projects from Invoice Falcon and Formester: what the problem was, what I built and what changed.</p>
+    </div>
+
+    <div class="cases">
+
+      <!-- Case 1 -->
+      <article class="case reveal">
+        <div class="case-body">
+          <div class="case-tags"><span class="tag">Invoice Falcon · Shopify</span><span class="tag">Rails</span><span class="tag">PostgreSQL</span><span class="tag">Migrations</span></div>
+          <h3>Launching V3 and moving 4,000+ merchants onto it</h3>
+          <p class="sum">We had rebuilt the app as V3, but almost every merchant was still on the old version, and a bad move could break invoices for real businesses. Moving shops by hand wasn't an option.</p>
+          <ul>
+            <li>Took V3 through end-to-end testing and launch, and tracked every post-launch issue to a fix.</li>
+            <li>Built a migrator service, plus a V3 template that looked exactly like the old default, so invoices didn't change overnight.</li>
+            <li>Wrote the query that found shops that could move with zero risk: defaults only, no recent edits, nothing V3 lacked yet.</li>
+            <li>Migrated in two phases, watching support after each, then built the features the rest were waiting for.</li>
+          </ul>
+          <div class="result"><b>71%</b><span>of active merchants on the old version moved to V3 without a wave of support tickets.</span></div>
+          <a class="case-link" href="https://apps.shopify.com/invoice-falcon" target="_blank" rel="noopener">Invoice Falcon on the Shopify App Store ↗</a>
+        </div>
+        <div class="case-visual" aria-hidden="true">
+          <svg viewBox="0 0 440 300">
+            <text x="0" y="16" class="v-muted" font-size="12" font-family="JetBrains Mono">ACTIVE SHOPS ON THE OLD VERSION</text>
+            <rect x="0" y="32" width="440" height="40" rx="10" class="v-card"/>
+            <rect x="0" y="32" width="440" height="40" rx="10" fill="var(--muted)" opacity=".18" class="grow"/>
+            <text x="14" y="57" class="v-ink pop" font-size="14" font-weight="600" style="--gd:.3s">~5,700 active shops</text>
+            <text x="0" y="98" class="v-muted" font-size="12" font-family="JetBrains Mono">SAFE TO MOVE (ZERO-RISK QUERY)</text>
+            <rect x="0" y="112" width="196" height="40" rx="10" class="v-soft grow" style="--gd:.4s"/>
+            <text x="14" y="137" class="v-ink pop" font-size="14" font-weight="600" style="--gd:.8s">~2,500 safe</text>
+            <text x="0" y="178" class="v-muted" font-size="12" font-family="JetBrains Mono">MIGRATED</text>
+            <rect x="0" y="192" width="190" height="40" rx="10" class="v-accent grow" style="--gd:.8s"/>
+            <text x="14" y="217" fill="#fff" font-size="14" font-weight="600" class="pop" style="--gd:1.3s">Phase 1 · ~2,450</text>
+            <rect x="194" y="192" width="124" height="40" rx="10" class="v-teal grow" style="--gd:1.3s"/>
+            <text x="256" y="217" text-anchor="middle" fill="#fff" font-size="13" font-weight="600" class="pop" style="--gd:1.8s">Phase 2 · ~1,600</text>
+            <rect x="322" y="192" width="118" height="40" rx="10" fill="none" stroke="var(--muted)" stroke-dasharray="4 4" class="pop" style="--gd:1.9s"/>
+            <text x="334" y="212" class="v-muted pop" font-size="12" style="--gd:2s">blocked on</text>
+            <text x="334" y="226" class="v-muted pop" font-size="12" style="--gd:2s">missing features</text>
+            <line x1="0" y1="262" x2="318" y2="262" class="v-stroke-accent draw" stroke-width="2" style="--len:320;--gd:2s"/>
+            <circle cx="0" cy="262" r="4" class="v-accent pop" style="--gd:2s"/><circle cx="318" cy="262" r="4" class="v-accent pop" style="--gd:3s"/>
+            <text x="0" y="290" class="v-ink pop" font-size="15" font-weight="600" style="--gd:3s">~4,060 moved · 71%</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Case 2 -->
+      <article class="case reveal">
+        <div class="case-body">
+          <div class="case-tags"><span class="tag ai">AI feature</span><span class="tag">LLM tool calling</span><span class="tag">PostHog</span><span class="tag">React</span></div>
+          <h3>An AI template editor merchants use from a prompt</h3>
+          <p class="sum">Merchants wanted to change their invoice design without learning HTML or Liquid. Now they type "hide SKUs" or "move the logo to the right" and see the result.</p>
+          <ul>
+            <li>Simple requests go to a small, fast model; layout changes go to a larger one that edits the HTML and Liquid.</li>
+            <li>The model must reply through one structured tool call, and returns small search/replace patches instead of rewriting the template, so it can't break unrelated parts.</li>
+            <li>A live preview with a plain-language diff, one-click Apply and Undo, rate limits and prompt-injection guards.</li>
+            <li>Tracked generated → applied → undone in PostHog, read real prompts, and fixed the failure patterns.</li>
+          </ul>
+          <div class="result"><b>Measured</b><span>Acceptance and undo rates decided what to improve next, not guesses.</span></div>
+        </div>
+        <div class="case-visual" aria-hidden="true">
+          <svg viewBox="0 0 440 300">
+            <rect x="0" y="10" width="440" height="46" rx="12" class="v-card"/>
+            <text x="16" y="38" class="v-muted" font-size="12" font-family="JetBrains Mono">PROMPT</text>
+            <text x="86" y="39" class="v-ink" font-size="14"><tspan id="typed"></tspan><tspan class="caret v-accent">|</tspan></text>
+            <path d="M220 58 v22" class="v-stroke-muted flowdash" stroke-width="1.5" marker-end="url(#ar)"/>
+            <g class="pop" style="--gd:.3s"><rect x="140" y="84" width="160" height="38" rx="10" class="v-soft"/>
+            <text x="220" y="108" text-anchor="middle" class="v-ink" font-size="13.5" font-weight="600">Router</text></g>
+            <path d="M180 124 L100 150" class="v-stroke-muted flowdash" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+            <path d="M260 124 L340 150" class="v-stroke-muted flowdash" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+            <g class="pop" style="--gd:.6s"><g class="float"><rect x="10" y="152" width="180" height="50" rx="10" class="v-card"/>
+            <text x="100" y="174" text-anchor="middle" class="v-ink" font-size="13" font-weight="600">Small model</text>
+            <text x="100" y="192" text-anchor="middle" class="v-muted" font-size="11.5">settings changeset</text></g></g>
+            <g class="pop" style="--gd:.8s"><g class="float" style="animation-delay:-2.5s"><rect x="250" y="152" width="180" height="50" rx="10" class="v-card"/>
+            <text x="340" y="174" text-anchor="middle" class="v-ink" font-size="13" font-weight="600">Large model</text>
+            <text x="340" y="192" text-anchor="middle" class="v-muted" font-size="11.5">HTML/Liquid patches</text></g></g>
+            <path d="M100 204 L200 232" class="v-stroke-muted flowdash" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+            <path d="M340 204 L240 232" class="v-stroke-muted flowdash" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+            <g class="pop" style="--gd:1.1s"><rect x="110" y="236" width="220" height="50" rx="12" class="v-accent"/>
+            <text x="220" y="258" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="600">Preview → Apply / Undo</text>
+            <text x="220" y="276" text-anchor="middle" fill="#fff" opacity=".8" font-size="11.5">every step tracked in PostHog</text></g>
+            <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="var(--muted)"/></marker></defs>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Case 3 -->
+      <article class="case reveal">
+        <div class="case-body">
+          <div class="case-tags"><span class="tag">Performance</span><span class="tag">Sidekiq</span><span class="tag">Shopify GraphQL</span><span class="tag">Puppeteer</span></div>
+          <h3>Bulk invoicing, about 10x faster</h3>
+          <p class="sum">Merchants print or download hundreds of invoices at once. 1,000 invoices took about two hours, and big jobs sometimes got stuck.</p>
+          <ul>
+            <li>Removed fixed sleeps left over from REST rate limiting. The GraphQL client already backs off when throttled.</li>
+            <li>Merged separate API calls into the main order query: about 5 calls per order down to about 3.</li>
+            <li>Parallel workers sharing one queue, and bigger batches.</li>
+            <li>PDF rendering about 80% faster by reusing headless Chrome across requests and caching parsed templates and fonts.</li>
+            <li>Moved job tracking from a Redis counter to durable Postgres rows (<span class="mono">SKIP LOCKED</span> plus heartbeats), so jobs stopped getting stuck.</li>
+          </ul>
+          <div class="result"><b>125 → 13 min</b><span>for 1,000 invoices, checked on production before announcing it.</span></div>
+        </div>
+        <div class="case-visual" aria-hidden="true">
+          <svg viewBox="0 0 440 300">
+            <text x="0" y="18" class="v-muted" font-size="12" font-family="JetBrains Mono">TIME FOR 1,000 INVOICES</text>
+            <text x="0" y="64" class="v-ink2" font-size="13">Before</text>
+            <rect x="64" y="44" width="376" height="30" rx="8" fill="var(--muted)" opacity=".35" class="grow" style="transition-duration:2.4s"/>
+            <text x="428" y="64" text-anchor="end" class="v-ink pop" font-size="13" font-weight="600" style="--gd:2.2s">~125 min</text>
+            <text x="0" y="114" class="v-ink2" font-size="13">After</text>
+            <rect x="64" y="94" width="40" height="30" rx="8" class="v-teal grow" style="transition-duration:.5s"/>
+            <text x="114" y="114" class="v-ink pop" font-size="13" font-weight="600" style="--gd:.5s">~13 min ⚡</text>
+            <line x1="0" y1="150" x2="440" y2="150" class="v-line"/>
+            <text x="0" y="178" class="v-muted" font-size="12" font-family="JetBrains Mono">WHERE THE TIME WENT</text>
+            <g font-size="13">
+              <g class="pop" style="--gd:.9s"><rect x="0" y="192" width="210" height="40" rx="10" class="v-card"/><text x="14" y="217" class="v-ink">No more fixed sleeps</text></g>
+              <g class="pop" style="--gd:1.1s"><rect x="230" y="192" width="210" height="40" rx="10" class="v-card"/><text x="244" y="217" class="v-ink">~5 → ~3 API calls / order</text></g>
+              <g class="pop" style="--gd:1.3s"><rect x="0" y="242" width="210" height="40" rx="10" class="v-card"/><text x="14" y="267" class="v-ink">3 parallel workers</text></g>
+              <g class="pop" style="--gd:1.5s"><rect x="230" y="242" width="210" height="40" rx="10" class="v-card"/><text x="244" y="267" class="v-ink">PDFs ~80% faster</text></g>
+            </g>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Case 4 -->
+      <article class="case reveal">
+        <div class="case-body">
+          <div class="case-tags"><span class="tag">EU compliance</span><span class="tag">EN 16931</span><span class="tag">ZUGFeRD</span><span class="tag">PDF/A-3</span></div>
+          <h3>EU e-invoicing for German merchants</h3>
+          <p class="sum">EU countries are making structured e-invoices mandatory for business sales. German merchants needed invoices that both people and accounting software can read.</p>
+          <ul>
+            <li>Mapped Shopify orders to the EN 16931 standard (lines, VAT per rate, discounts, shipping) and built a ZUGFeRD XML serializer.</li>
+            <li>Embedded the XML inside the PDF (PDF/A-3), so one file works for people and machines.</li>
+            <li>A validation gate: if totals don't add up to the cent, no broken e-invoice goes out.</li>
+            <li>Also shipped VAT numbers from Shopify and invoice locking for Austria, and wrote the Peppol plan against Belgian, French and German deadlines.</li>
+          </ul>
+          <div class="result"><b>Compliant</b><span>German merchants can send valid e-invoices straight from their Shopify orders.</span></div>
+        </div>
+        <div class="case-visual" aria-hidden="true">
+          <svg viewBox="0 0 440 300">
+            <rect x="20" y="20" width="200" height="260" rx="14" class="v-card"/>
+            <rect x="40" y="44" width="90" height="12" rx="4" class="v-accent"/>
+            <rect x="40" y="70" width="150" height="8" rx="4" fill="var(--muted)" opacity=".3"/>
+            <rect x="40" y="86" width="120" height="8" rx="4" fill="var(--muted)" opacity=".3"/>
+            <rect x="40" y="116" width="160" height="1" fill="var(--line)"/>
+            <g fill="var(--muted)" opacity=".28"><rect x="40" y="130" width="110" height="8" rx="4"/><rect x="170" y="130" width="30" height="8" rx="4"/><rect x="40" y="148" width="90" height="8" rx="4"/><rect x="170" y="148" width="30" height="8" rx="4"/><rect x="40" y="166" width="120" height="8" rx="4"/><rect x="170" y="166" width="30" height="8" rx="4"/></g>
+            <rect x="120" y="200" width="80" height="12" rx="4" class="v-ink" opacity=".75"/>
+            <text x="40" y="258" class="v-muted" font-size="12" font-family="JetBrains Mono">invoice.pdf</text>
+            <path d="M222 150 h40" class="v-stroke-accent flowdash" stroke-width="2"/>
+            <g class="float"><rect x="262" y="70" width="168" height="160" rx="14" class="v-soft"/>
+            <text x="278" y="98" class="v-ink" font-size="12" font-family="JetBrains Mono" font-weight="500">factur-x.xml</text>
+            <g font-family="JetBrains Mono" font-size="11" class="v-ink2">
+              <text x="278" y="124" class="xmlline" style="--gd:.3s">&lt;Seller …/&gt;</text>
+              <text x="278" y="144" class="xmlline" style="--gd:.6s">&lt;Buyer …/&gt;</text>
+              <text x="278" y="164" class="xmlline" style="--gd:.9s">&lt;LineItem ×3/&gt;</text>
+              <text x="278" y="184" class="xmlline" style="--gd:1.2s">&lt;VAT 7% · 19%/&gt;</text>
+              <text x="278" y="204" class="xmlline" style="--gd:1.5s">&lt;Total 59.90/&gt; ✓</text>
+            </g></g>
+            <text x="262" y="258" class="v-muted" font-size="12">embedded · EN 16931 checked</text>
+          </svg>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="grid-3">
+      <div class="mini reveal">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h4>Spam detection for a form builder</h4>
+        <p>Machine-learning spam filtering for form submissions on Formester, used by 56,000+ businesses, with a naive Bayes classifier that's fast, explainable and easy to retrain.</p>
+        <a href="https://formester.com" target="_blank" rel="noopener">formester.com ↗</a><a href="https://app.formester.com" target="_blank" rel="noopener" style="padding-top:4px">Open the app ↗</a>
+      </div>
+      <div class="mini reveal">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11M4 12h7M4 17h11"/><path d="M17 9l4 3-4 3"/></svg></div>
+        <h4>Typeform migrator</h4>
+        <p>Brings users over from Typeform with all their forms in one go: reads each form's questions and logic through Typeform's API and maps them to Formester's builder.</p>
+        <a href="https://formester.com" target="_blank" rel="noopener">formester.com ↗</a><a href="https://app.formester.com" target="_blank" rel="noopener" style="padding-top:4px">Open the app ↗</a>
+      </div>
+      <div class="mini reveal">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <h4>Two healthcare apps on Google Play</h4>
+        <p>My first role: the React + Ionic front end of a patient app and a caregiver app, plus the Node.js admin site behind them.</p>
+        <a href="https://play.google.com/store/apps/details?id=com.mindtrot.patient" target="_blank" rel="noopener">MyCarePilot ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="wrap">
+    <div class="ai-band reveal">
+      <div class="eyebrow">How I work</div>
+      <h2>AI-native, <span class="serif">not</span> AI-for-show.</h2>
+      <p>Most of our routine engineering and support work ran through AI agents and tools I set up. My job moved to deciding what to build, reviewing carefully, and handling the hard cases.</p>
+      <div class="flow">
+        <div class="step"><div class="who">Agent</div><h5>Ticket triage</h5><p>Reads the merchant's ticket, checks the shop's data, finds the likely cause.</p></div>
+        <div class="step"><div class="who">Agent</div><h5>Code + tests</h5><p>Writes the fix with a test that fails before and passes after.</p></div>
+        <div class="step"><div class="who">Agent</div><h5>Browser check</h5><p>Runs the real app, clicks through the change, takes screenshots.</p></div>
+        <div class="step me"><div class="who">Me</div><h5>Review &amp; ship</h5><p>Check the root cause, the risk and the evidence. Merge or push back.</p></div>
+        <div class="step"><div class="who">Agent</div><h5>Release notes</h5><p>Turns what shipped into a changelog merchants can read.</p></div>
+      </div>
+      <div class="flow-track" aria-hidden="true"><i></i></div>
+      <div class="principles">
+        <div><b>Evidence over claims</b><span>A failing test, a screenshot from the real app, and an honest "not verified" list before anything merges.</span></div>
+        <div><b>Humans own the risky parts</b><span>Billing, auth and data changes always get a careful human review. Agents never touch production.</span></div>
+        <div><b>Measure AI like a product</b><span>Track acceptance, undo and failure rates, read real prompts, and fix what the data shows.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow">Experience</div><h2>3+ years, <span class="serif">one</span> product at a time.</h2></div>
+      <p>From a healthcare internship to owning a Shopify app end to end.</p>
+    </div>
+    <div class="timeline">
+      <div class="job reveal">
+        <div class="job-head"><h3>Software Engineer <span>· Artos Software</span></h3><span class="when">Dec 2025 – Dec 2026</span></div>
+        <p>Engineering owner and point of contact for <a href="https://apps.shopify.com/invoice-falcon" target="_blank" rel="noopener">Invoice Falcon</a> (6,000+ merchants, 4.9★). Led the V3 launch and migration, closed the feature gaps, shipped EU e-invoicing, sped up bulk invoicing ~10x, and built AI features and agent workflows. 140+ merged PRs. Rated "Exceeds Expectations" in my 2026 review. Remote, via Skuad.</p>
+        <div class="chips"><span class="chip">Ruby on Rails</span><span class="chip">React</span><span class="chip">Shopify GraphQL</span><span class="chip">AWS</span><span class="chip">LLMs</span></div>
+      </div>
+      <div class="job reveal">
+        <div class="job-head"><h3>Full Stack Engineer <span>· Acorn Globus</span></h3><span class="when">Sep 2023 – Nov 2025</span></div>
+        <p><b>Invoice Falcon</b> (placed with NexaSky, then Artos, Feb–Nov 2025): moved Shopify calls from REST to GraphQL, normalised large JSON columns with safe production backfills, and matched tax and rounding to Shopify per country. <b><a href="https://formester.com" target="_blank" rel="noopener">Formester</a></b> (<a href="https://app.formester.com" target="_blank" rel="noopener">app</a>, Sep 2023 – Feb 2025), a no-code form builder for 56,000+ businesses: spam detection, a Typeform migrator, the drag-and-drop builder and integrations.</p>
+        <div class="chips"><span class="chip">Rails</span><span class="chip">Vue / Nuxt</span><span class="chip">PostgreSQL</span><span class="chip">Heroku</span></div>
+      </div>
+      <div class="job reveal">
+        <div class="job-head"><h3>MERN Stack Developer (Intern) <span>· Mindtrot</span></h3><span class="when">Jun – Sep 2023</span></div>
+        <p>Front end of two healthcare Android apps on Google Play (<a href="https://play.google.com/store/apps/details?id=com.mindtrot.patient" target="_blank" rel="noopener">MyCarePilot</a>, <a href="https://play.google.com/store/apps/details?id=com.mindtrot.caregiver" target="_blank" rel="noopener">CarePilot Saathi</a>) in React and Ionic, plus their Node.js admin website.</p>
+      </div>
+      <div class="job reveal" style="padding-bottom:0">
+        <div class="job-head"><h3>BCA, Computer Programming <span>· Dr. Harivansh Rai Bachchan Mahavidyalaya, Unnao</span></h3><span class="when">2020 – 2023</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow">Toolkit</div><h2>What I build <span class="serif">with</span>.</h2></div>
+    </div>
+    <div class="skills">
+      <div class="skill reveal"><h4>Backend</h4><div class="chips"><span class="chip strong">Ruby on Rails</span><span class="chip strong">Ruby</span><span class="chip">PostgreSQL</span><span class="chip">Sidekiq</span><span class="chip">Redis</span><span class="chip">GraphQL</span><span class="chip">REST APIs</span><span class="chip">Node.js</span></div></div>
+      <div class="skill reveal"><h4>Frontend</h4><div class="chips"><span class="chip strong">React</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Shopify Polaris</span><span class="chip">Vue / Nuxt</span><span class="chip">Tailwind CSS</span></div></div>
+      <div class="skill reveal"><h4>AI &amp; automation</h4><div class="chips"><span class="chip strong">AI agents</span><span class="chip strong">Claude Code</span><span class="chip">LLM tool calling</span><span class="chip">Prompt design</span><span class="chip">AI evals &amp; metrics</span><span class="chip">MCP</span><span class="chip">Bayesian ML</span></div></div>
+      <div class="skill reveal"><h4>Shopify &amp; domain</h4><div class="chips"><span class="chip strong">Shopify apps</span><span class="chip">Admin GraphQL API</span><span class="chip">Webhooks</span><span class="chip">App billing</span><span class="chip">Liquid</span><span class="chip">EU e-invoicing</span><span class="chip">VAT</span></div></div>
+      <div class="skill reveal"><h4>Cloud &amp; tools</h4><div class="chips"><span class="chip">AWS Lambda</span><span class="chip">S3</span><span class="chip">SQS</span><span class="chip">SES</span><span class="chip">Heroku</span><span class="chip">Puppeteer</span><span class="chip">Git / GitHub</span></div></div>
+      <div class="skill reveal"><h4>Product &amp; quality</h4><div class="chips"><span class="chip">PostHog</span><span class="chip">New Relic</span><span class="chip">Bugsnag</span><span class="chip">Minitest</span><span class="chip">Playwright</span><span class="chip">Merchant support</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap reveal">
+    <div class="eyebrow">Contact</div>
+    <h2>Let's build something people <span class="serif">actually</span> use.</h2>
+    <p>I'm looking for a small team that ships fast and stays close to its users, ideally building AI features or tools for e-commerce and small businesses. Remote or anywhere in India, and I can start right away.</p>
+    <div class="ctas">
+      <a class="btn primary" href="mailto:hanzalakhan409@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/mohammad-hanzala-khan" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/hanzalakhan809" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="Mohammad-Hanzala-Khan-Resume.pdf" target="_blank" rel="noopener">Resume (PDF) ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mohammad Hanzala Khan · Kanpur, India</span>
+    <span>Built with AI agents in the loop, like everything else.</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+    document.getElementById('theme').addEventListener('click', function () {
+      var current = root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var next = current === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+
+    var menu = document.getElementById('menu'), menuBtn = document.getElementById('menuBtn');
+    menuBtn.addEventListener('click', function () {
+      var open = menu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open);
+    });
+    menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') menu.classList.remove('open'); });
+
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Headline: split into words (keeping the highlighted phrase as one unit) and reveal one by one
+    var h = document.getElementById('headline');
+    (function split(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            // Punctuation right after the highlighted phrase sticks to it (no gap before the comma)
+            var prev = frag.lastChild || n.previousSibling;
+            if (/^[,.;:!?]/.test(part) && prev && prev.nodeType === 1 && prev.classList.contains('w') && !frag.childNodes.length) {
+              prev.appendChild(document.createTextNode(part)); return;
+            }
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.appendChild(s);
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1) {
+          var wrap = document.createElement('span'); wrap.className = 'w';
+          node.replaceChild(wrap, n); wrap.appendChild(n);
+        }
+      });
+    })(h);
+    h.querySelectorAll('.w').forEach(function (w, i) { w.style.transitionDelay = (0.15 + i * 0.07) + 's'; });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { h.classList.add('go'); }); });
+
+    // Stagger reveal delays inside groups
+    document.querySelectorAll('.stats, .grid-3, .skills, .flow, .principles').forEach(function (g) {
+      Array.prototype.forEach.call(g.children, function (c, i) { c.classList.add('reveal'); c.style.setProperty('--d', (i * 0.09) + 's'); });
+    });
+
+    // Count-up numbers
+    function countUp(el) {
+      var target = +el.dataset.count, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+      if (reduce) { el.textContent = pre + target.toLocaleString('en-US') + suf; return; }
+      var start = null, dur = 1600;
+      function step(t) {
+        if (!start) start = t;
+        var p = Math.min((t - start) / dur, 1), e = 1 - Math.pow(1 - p, 4);
+        el.textContent = pre + Math.round(target * e).toLocaleString('en-US') + suf;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      el.textContent = pre + '0' + suf;
+      requestAnimationFrame(step);
+    }
+
+    // Typing prompt in the AI editor diagram
+    var typed = document.getElementById('typed');
+    var prompts = ['"Move the logo to the right"', '"Hide SKUs on the invoice"', '"Add a thank-you note"', '"Use our brand colour"'];
+    var typingStarted = false;
+    function typeLoop() {
+      if (reduce) { typed.textContent = prompts[0]; return; }
+      var pi = 0, ci = 0, deleting = false;
+      (function tick() {
+        var full = prompts[pi];
+        ci += deleting ? -1 : 1;
+        typed.textContent = full.slice(0, ci);
+        var delay = deleting ? 28 : 55 + Math.random() * 40;
+        if (!deleting && ci === full.length) { deleting = true; delay = 1800; }
+        else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % prompts.length; delay = 350; }
+        setTimeout(tick, delay);
+      })();
+    }
+
+    // AI workflow: highlight each step in turn
+    var steps = document.querySelectorAll('.flow .step'), si = 0, flowTimer = null;
+    function flowCycle() {
+      if (reduce || flowTimer) return;
+      flowTimer = setInterval(function () {
+        steps.forEach(function (s) { s.classList.remove('active'); });
+        steps[si % steps.length].classList.add('active');
+        si++;
+      }, 1300);
+    }
+
+    // Reveal on scroll + triggers
+    var els = document.querySelectorAll('.reveal, .case');
+    function onIn(el) {
+      el.classList.add('in');
+      el.querySelectorAll('[data-count]').forEach(countUp);
+      if (el.contains(typed) && !typingStarted) { typingStarted = true; typeLoop(); }
+      if (el.classList.contains('ai-band')) flowCycle();
+    }
+    if (!('IntersectionObserver' in window)) { els.forEach(onIn); }
+    else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { onIn(en.target); io.unobserve(en.target); } });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    }
+
+    // Scroll progress, nav border, timeline line
+    var nav = document.getElementById('nav'), bar = document.getElementById('progress'), tl = document.querySelector('.timeline');
+    function onScroll() {
+      var max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+      nav.classList.toggle('scrolled', scrollY > 8);
+      if (tl) {
+        var r = tl.getBoundingClientRect(), p = (innerHeight * 0.65 - r.top) / r.height;
+        tl.style.setProperty('--tl', Math.max(0, Math.min(1, p)) * 100 + '%');
+      }
+    }
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    if (reduce || !matchMedia('(hover: hover)').matches) return;
+
+    // Spotlight glow following the cursor on cards
+    document.querySelectorAll('.case, .mini, .skill').forEach(function (c) {
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    // Gentle 3D tilt on the small cards
+    document.querySelectorAll('.mini').forEach(function (c) {
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        c.style.transform = 'perspective(800px) rotateX(' + (-y * 6) + 'deg) rotateY(' + (x * 8) + 'deg) translateY(-4px)';
+      });
+      c.addEventListener('pointerleave', function () { c.style.transform = ''; });
+    });
+
+    // Magnetic buttons
+    document.querySelectorAll('.hero .btn, .contact .btn').forEach(function (b) {
+      b.classList.add('magnetic');
+      b.addEventListener('pointermove', function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .18) + 'px,' + ((e.clientY - r.top - r.height / 2) * .25) + 'px)';
+      });
+      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+    });
+
+    // Hero blobs follow the cursor slightly
+    var blobs = document.querySelector('.blobs');
+    addEventListener('pointermove', function (e) {
+      if (scrollY > innerHeight) return;
+      var x = (e.clientX / innerWidth - .5) * 30, y = (e.clientY / innerHeight - .5) * 30;
+      blobs.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    }, { passive: true });
+  })();
+</script>
+</body>
+</html>
