@@ -14,6 +14,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://hanzalakhan809.github.io/">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -168,6 +170,16 @@
   .job p { color: var(--ink-2); margin-top: 6px; max-width: 75ch; font-size: 15px; }
   .job .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 
+  /* Education */
+  .edu-block { margin-top: 48px; }
+  .edu { display: flex; align-items: center; gap: 18px; margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow); }
+  .edu-ico { width: 46px; height: 46px; flex: none; border-radius: 12px; display: grid; place-items: center; background: var(--teal-soft); color: var(--accent-2); }
+  .edu-main { flex: 1; min-width: 0; }
+  .edu h3 { font-size: 18px; letter-spacing: -.01em; font-weight: 600; }
+  .edu p { color: var(--muted); font-size: 14.5px; margin-top: 2px; }
+  .edu .when { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); white-space: nowrap; }
+  @media (max-width: 680px) { .edu { flex-wrap: wrap; } .edu .when { width: 100%; padding-left: 64px; } }
+
   /* Skills */
   .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .skill { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
@@ -187,9 +199,9 @@
   footer a { color: var(--muted); }
 
   /* Reveal */
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
   .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .dot { animation: none; } html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } .dot { animation: none; } html { scroll-behavior: auto; } }
 
   /* ===== Motion layer ===== */
   .progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--accent), var(--accent-2)); z-index: 100; }
@@ -336,7 +348,7 @@
   <div class="wrap">
     <div class="status reveal"><span class="dot"></span>Open to work · Remote or anywhere in India · Available now</div>
     <h1 id="headline">I build products people use <span class="serif">every day</span>, with AI agents in the loop.</h1>
-    <p class="lead reveal">I'm Mohammad Hanzala Khan, a product and software engineer. For two years I was the engineering owner of <a href="https://apps.shopify.com/invoice-falcon" target="_blank" rel="noopener">Invoice Falcon</a>, a Shopify invoicing app used by 6,000+ merchants: I led its V3 launch, moved 4,000+ merchants onto it, and shipped AI features merchants rely on. I work in Ruby on Rails, React and TypeScript, and I build with AI agents every day.</p>
+    <p class="lead reveal">I'm Mohammad Hanzala Khan, a product and software engineer. For almost two years I built <a href="https://apps.shopify.com/invoice-falcon" target="_blank" rel="noopener">Invoice Falcon</a>, a Shopify invoicing app used by 6,000+ merchants, and became its engineering owner: I led its V3 launch, moved 4,000+ merchants onto it, and shipped AI features merchants rely on. I work in Ruby on Rails, React and TypeScript, and I build with AI agents every day.</p>
     <div class="ctas reveal">
       <a class="btn primary" href="#work">See my work ↓</a>
       <a class="btn" href="mailto:hanzalakhan409@gmail.com">hanzalakhan409@gmail.com</a>
@@ -379,7 +391,7 @@
             <li>Wrote the query that found shops that could move with zero risk: defaults only, no recent edits, nothing V3 lacked yet.</li>
             <li>Migrated in two phases, watching support after each, then built the features the rest were waiting for.</li>
           </ul>
-          <div class="result"><b>71%</b><span>of active merchants on the old version moved to V3 without a wave of support tickets.</span></div>
+          <div class="result"><b>71%</b><span>of active merchants on the old version moved to V3, in two careful phases.</span></div>
           <a class="case-link" href="https://apps.shopify.com/invoice-falcon" target="_blank" rel="noopener">Invoice Falcon on the Shopify App Store ↗</a>
         </div>
         <div class="case-visual" aria-hidden="true">
@@ -540,7 +552,7 @@
         <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
         <h4>Two healthcare apps on Google Play</h4>
         <p>My first role: the React + Ionic front end of a patient app and a caregiver app, plus the Node.js admin site behind them.</p>
-        <a href="https://play.google.com/store/apps/details?id=com.mindtrot.patient" target="_blank" rel="noopener">MyCarePilot ↗</a>
+        <a href="https://play.google.com/store/apps/details?id=com.mindtrot.patient" target="_blank" rel="noopener">MyCarePilot ↗</a><a href="https://play.google.com/store/apps/details?id=com.mindtrot.caregiver" target="_blank" rel="noopener" style="padding-top:4px">CarePilot Saathi ↗</a>
       </div>
     </div>
   </div>
@@ -562,7 +574,7 @@
       <div class="flow-track" aria-hidden="true"><i></i></div>
       <div class="principles">
         <div><b>Evidence over claims</b><span>A failing test, a screenshot from the real app, and an honest "not verified" list before anything merges.</span></div>
-        <div><b>Humans own the risky parts</b><span>Billing, auth and data changes always get a careful human review. Agents never touch production.</span></div>
+        <div><b>Humans own the risky parts</b><span>Billing, auth and data changes always get a careful human review. Agents never get production credentials.</span></div>
         <div><b>Measure AI like a product</b><span>Track acceptance, undo and failure rates, read real prompts, and fix what the data shows.</span></div>
       </div>
     </div>
@@ -586,12 +598,21 @@
         <p><b>Invoice Falcon</b> (placed with NexaSky, then Artos, Feb–Nov 2025): moved Shopify calls from REST to GraphQL, normalised large JSON columns with safe production backfills, and matched tax and rounding to Shopify per country. <b><a href="https://formester.com" target="_blank" rel="noopener">Formester</a></b> (<a href="https://app.formester.com" target="_blank" rel="noopener">app</a>, Sep 2023 – Feb 2025), a no-code form builder for 56,000+ businesses: spam detection, a Typeform migrator, the drag-and-drop builder and integrations.</p>
         <div class="chips"><span class="chip">Rails</span><span class="chip">Vue / Nuxt</span><span class="chip">PostgreSQL</span><span class="chip">Heroku</span></div>
       </div>
-      <div class="job reveal">
+      <div class="job reveal" style="padding-bottom:0">
         <div class="job-head"><h3>MERN Stack Developer (Intern) <span>· Mindtrot</span></h3><span class="when">Jun – Sep 2023</span></div>
         <p>Front end of two healthcare Android apps on Google Play (<a href="https://play.google.com/store/apps/details?id=com.mindtrot.patient" target="_blank" rel="noopener">MyCarePilot</a>, <a href="https://play.google.com/store/apps/details?id=com.mindtrot.caregiver" target="_blank" rel="noopener">CarePilot Saathi</a>) in React and Ionic, plus their Node.js admin website.</p>
       </div>
-      <div class="job reveal" style="padding-bottom:0">
-        <div class="job-head"><h3>BCA, Computer Programming <span>· Dr. Harivansh Rai Bachchan Mahavidyalaya, Unnao</span></h3><span class="when">2020 – 2023</span></div>
+    </div>
+
+    <div class="edu-block reveal">
+      <div class="eyebrow">Education</div>
+      <div class="edu">
+        <div class="edu-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></svg></div>
+        <div class="edu-main">
+          <h3>Bachelor of Computer Applications (BCA)</h3>
+          <p>Computer Programming · Dr. Harivansh Rai Bachchan Mahavidyalaya, Unnao</p>
+        </div>
+        <span class="when">2020 – 2023</span>
       </div>
     </div>
   </div>
@@ -649,6 +670,7 @@
     menuBtn.addEventListener('click', function () {
       var open = menu.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
     menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') menu.classList.remove('open'); });
 
